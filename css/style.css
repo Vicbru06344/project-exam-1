@@ -221,6 +221,11 @@ select:focus {
     color: var(--color-error);
 }
 
+.success-text {
+    font-size: var(--font-size-small);
+    color: var(--color-success);
+}
+
 .input-error {
     border-color: var(--color-error);
 }

@@ -7,6 +7,7 @@
     <title>Nordform – Registrer</title>
     <meta name="description" content="Lag en ny konto hos Nordform og begynn å handle.">
     <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/register.js" defer></script>
 </head>
 
 <body>
@@ -23,6 +24,31 @@
     <main>
         <section>
             <h1>Registrer</h1>
+            <form id="register-form" novalidate>
+                <div class="form-group">
+                    <label for="name">Navn</label>
+                    <input type="text" id="name" name="name" aria-describedby="name-help">
+                    <p class="help-text" id="name-help">Bare bokstaver, tall og understrek (_). Ingen mellomrom.</p>
+                    <p class="error-text" id="name-error"></p>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-post</label>
+                    <input type="email" id="email" name="email" aria-describedby="email-help">
+                    <p class="help-text" id="email-help">Må slutte på @stud.noroff.no</p>
+                    <p class="error-text" id="email-error"></p>
+                </div>
+                <div class="form-group">
+                    <label for="password">Passord</label>
+                    <input type="password" id="password" name="password" aria-describedby="password-help">
+                    <p class="help-text" id="password-help">Minst 8 tegn.</p>
+                    <p class="error-text" id="password-error"></p>
+                </div>
+                <button type="submit" class="btn">Opprett konto</button>
+                <p id="form-message" aria-live="polite"></p>
+            </form>
+            <p>Har du allerede en konto?
+                <a href="login.html">Logg inn</a>
+            </p>
         </section>
     </main>
     <footer>
