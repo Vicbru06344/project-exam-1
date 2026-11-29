@@ -7,6 +7,8 @@
     <title>Nordform – Logg inn</title>
     <meta name="description" content="Logg inn på kontoen din hos Nordform for å handle.">
     <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/login.js" defer></script>
+    <script src="../js/main.js" defer></script>
 </head>
 
 <body>
@@ -15,14 +17,33 @@
         <nav>
             <ul>
                 <li><a href="../index.html">Hjem</a></li>
-                <li><a href="../account/login.html">Logg inn</a></li>
+                <li><a href="../account/login.html" id="login-link">Logg inn</a></li>
                 <li><a href="../cart/index.html">Handlekurv</a></li>
             </ul>
         </nav>
     </header>
     <main>
-        <section>
+        <section class="form-page">
             <h1>Logg inn</h1>
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="email">E-post</label>
+                    <input type="email" id="email" name="email" aria-describedby="email-help">
+                    <p class="help-text" id="email-help">Må slutte på @stud.noroff.no</p>
+                    <p class="error-text" id="email-error"></p>
+                </div>
+                <div class="form-group">
+                    <label for="password">Passord</label>
+                    <input type="password" id="password" name="password" aria-describedby="password-help">
+                    <p class="help-text" id="password-help">Minst 8 tegn.</p>
+                    <p class="error-text" id="password-error"></p>
+                </div>
+                <button type="submit" class="btn">Logg inn</button>
+                <p id="form-message" aria-live="polite"></p>
+            </form>
+            <p>Har du ikke en konto?
+                <a href="register.html">Registrer deg</a>
+            </p>
         </section>
     </main>
     <footer>
