@@ -48,3 +48,8 @@
 - Used Claude to help me explain some of the forms I used to get the design I wanted.
 - Used Claude to help me get one product from the API with the id, and to explain the CSS layout (flex, gap and grid) so the picture and text are side by side on desktop.
 - Used Claude to explain the console in Chrome and how to test my code better. The console showed which line the error was on, so I could find and fix it myself. I wrote all the code myself. 
+## 29.11.2026
+- Used Claude to check the API documentation and what rules the registration requires.
+- Claude explained code to me, like POST with fetch, JSON.stringify, validation with if, and how to log in and out with localStorage.
+- I wrote the code myself and tested the registration, login and logout pages with a real test account.
+- Claude helped me find bugs, like spelling mistakes and missing brackets, and I fixed them myself using the line numbers.
