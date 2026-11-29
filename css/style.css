@@ -221,6 +221,21 @@ select:focus {
     color: var(--color-error);
 }
 
+/* Form pages (register and login) narrow and centered */
+.form-page {
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+/* More space between button and login text */
+.form-page > p {
+    margin-top: var(--space-xs);
+}
+
+.form-page .btn {
+    width: 100%;
+}
+
 .success-text {
     font-size: var(--font-size-small);
     color: var(--color-success);
