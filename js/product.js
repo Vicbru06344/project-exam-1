@@ -32,6 +32,12 @@ async function getProduct() {
             tagsHTML += `<span class="tag">${tag}</span>`;
         }
 
+        // Shows the cart button when the user is logged in
+        let cartButtonHTML = "";
+        if (localStorage.getItem("token")) {
+            cartButtonHTML = `<button class="btn" id="add-to-cart">Legg i handlekurv </button>`;
+        }
+
         // Shows reviews, or a message
         let reviewsHTML = `<p>Ingen anmeldelser ennå.</p>`;
         if (product.reviews.length > 0) {
@@ -58,7 +64,7 @@ async function getProduct() {
         ${priceHTML}
         <p>${product.description}</p>
         <div class="tags">${tagsHTML}</div>
-
+        ${cartButtonHTML}
     <button class="btn btn-secondary" id="share-btn">Del
     produktet</button>
 
