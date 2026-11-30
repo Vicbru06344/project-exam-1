@@ -85,6 +85,25 @@ async function getProduct() {
             shareMessage.textContent = "Lenke kopiert!";
         });
 
+        // Adds the product to the cart when you click the button
+        const cartButton = document.querySelector("#add-to-cart");
+        if (cartButton) {
+            cartButton.addEventListener("click", () => {
+                const cart = JSON.parse(localStorage.getItem("cart")) || [];
+                const existing = cart.find((item) => item.id === product.id);
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({
+                        id: product.id, title: product.title, price:
+                            product.discountedPrice, image: product.image.url, quantity: 1
+                    });
+                }
+                localStorage.setItem("cart", JSON.stringify(cart));
+                cartButton.textContent = "Lagt i handlekurven!";
+            });
+        }
+
 
     } catch (error) {
         container.innerHTML = `<p class="error-text">Noe gikk galt. Vi klarte ikke å hente produktet. Prøv igjen senere.</p>`;
