@@ -53,3 +53,10 @@
 - Claude explained code to me, like POST with fetch, JSON.stringify, validation with if, and how to log in and out with localStorage.
 - I wrote the code myself and tested the registration, login and logout pages with a real test account.
 - Claude helped me find bugs, like spelling mistakes and missing brackets, and I fixed them myself using the line numbers.
+## 30.11.2026
+- Claude explained cart.find() to check if the product is already in the cart.
+- Used Claude to explain why I could not see the buttons, it was because I needed to be logged in, used if (cartButton).
+- Used Claude to find small spelling mistakes that I didn't find myself.
+## 02.12.2026
+- Claude provided and explained templates that I could use to make the buttons do what I wanted.
+- Used Claude to explain why I could not see my page the way I left it, Google Chrome and Safari showed different pages. I wrote all the code myself.
