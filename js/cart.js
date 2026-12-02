@@ -1,8 +1,8 @@
-// Gets the cart from localStorage (or an empyt list)
+// Gets the cart from localStorage (or an empty list)
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 const cartContainer = document.querySelector("#cart");
 
-// Lets you see all products in th car
+// Lets you see all the products in th cart
 function showCart() {
     if (cart.length === 0) {
         cartContainer.innerHTML = `<p>Handlekurven er tom</p><a href="../index.html"
@@ -21,10 +21,43 @@ function showCart() {
     <h2>${item.title}</h2>
     <p class="price">${item.price} kr</p>
     </div>
-    </div>`;
+    <div class="quantity">
+    <button class="quantity-btn" data-id="${item.id}" data-action="minus"
+    aria-label="Fjern én">-</button>
+    <span>${item.quantity}</span>
+    <button class="quantity-btn" data-id="${item.id}" data-action="plus"
+    aria-label="Legg til én">+</button>
+        </div>
+        </div>`;
+
     }
     html += `<p class="cart-total">Totalt: ${total.toFixed(2)} kr</p>`;
     cartContainer.innerHTML = html;
 }
 
 showCart();
+
+// Listens for clicks on the +(plus) and - (minus) buttons
+cartContainer.addEventListener("click", (event) => {
+    const button = event.target;
+    if (!button.classList.contains("quantity-btn")) {
+        return;
+    }
+
+    const id = button.dataset.id;
+    const item = cart.find((item) => item.id === id);
+
+    if(button.dataset.action === "plus") {
+        item.quantity += 1;
+    } else {
+        item.quantity -= 1;
+    }
+
+    // removes the product from the cart if the quantity becomes 0
+    if (item.quantity === 0) {
+        cart = cart.filter((item) => item.id !== id);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    showCart();
+});
