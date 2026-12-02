@@ -2,7 +2,7 @@
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 const cartContainer = document.querySelector("#cart");
 
-// Lets you see all the products in th cart
+// Lets you see all the products in the cart
 function showCart() {
     if (cart.length === 0) {
         cartContainer.innerHTML = `<p>Handlekurven er tom</p><a href="../index.html"
@@ -60,4 +60,5 @@ cartContainer.addEventListener("click", (event) => {
 
     localStorage.setItem("cart", JSON.stringify(cart));
     showCart();
+    updateCartCount();
 });

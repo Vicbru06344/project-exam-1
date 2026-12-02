@@ -101,6 +101,7 @@ async function getProduct() {
                 }
                 localStorage.setItem("cart", JSON.stringify(cart));
                 cartButton.textContent = "Lagt i handlekurven!";
+                updateCartCount();
             });
         }
 

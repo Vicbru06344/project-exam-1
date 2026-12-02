@@ -15,3 +15,21 @@ if (token) {
         window.location.reload();
     });
 }
+
+// Shows the quantity of products in the cart next to "Handlekurv" in menu
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartLink = document.querySelector("#cart-link");
+    let count = 0;
+
+    for (const item of cart) {
+        count += item.quantity;
+    }
+
+    if (count > 0) {
+        cartLink.textContent = `Handlekurv (${count})`;
+    } else {
+        cartLink.textContent = "Handlekurv";
+    }
+}
+updateCartCount();
