@@ -228,7 +228,7 @@ select:focus {
 }
 
 /* More space between button and login text */
-.form-page > p {
+.form-page>p {
     margin-top: var(--space-xs);
 }
 
@@ -488,6 +488,21 @@ select:focus {
 
 .quantity-btn:hover {
     background-color: var(--color-background);
+}
+
+.remove-btn {
+    margin-top: var(--space-xs);
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    color: var(--color-error);
 }
 
 /* Tablet and desktop */

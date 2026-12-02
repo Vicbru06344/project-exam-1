@@ -20,6 +20,7 @@ function showCart() {
     <div>
     <h2>${item.title}</h2>
     <p class="price">${item.price} kr</p>
+    <button class="remove-btn" data-id="${item.id}">Fjern</button>
     </div>
     <div class="quantity">
     <button class="quantity-btn" data-id="${item.id}" data-action="minus"
@@ -37,9 +38,19 @@ function showCart() {
 
 showCart();
 
-// Listens for clicks on the +(plus) and - (minus) buttons
+// Listens for clicks on the + (plus) and - (minus) and "Fjern" buttons
 cartContainer.addEventListener("click", (event) => {
     const button = event.target;
+
+    // Removes the product when "Fjern" is clicked
+    if (button.classList.contains("remove-btn")) {
+        cart = cart.filter((item) => item.id !== button.dataset.id);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        showCart();
+        updateCartCount();
+        return;
+    }
+
     if (!button.classList.contains("quantity-btn")) {
         return;
     }
