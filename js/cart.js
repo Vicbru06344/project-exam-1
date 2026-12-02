@@ -33,6 +33,11 @@ function showCart() {
 
     }
     html += `<p class="cart-total">Totalt: ${total.toFixed(2)} kr</p>`;
+    html += `
+    <div class="cart-actions">
+    <button class="btn btn-secondary" id="clear-cart">Tøm handlekurven</button>
+    <a href="../checkout/index.html" class="btn">Gå til kassen</a>
+    </div>`;
     cartContainer.innerHTML = html;
 }
 
@@ -41,6 +46,15 @@ showCart();
 // Listens for clicks on the + (plus) and - (minus) and "Fjern" buttons
 cartContainer.addEventListener("click", (event) => {
     const button = event.target;
+
+    // Empties the cart
+    if (button.id === "clear-cart") {
+        cart = [];
+        localStorage.setItem("cart", JSON.stringify(cart));
+        showCart();
+        updateCartCount();
+        return;
+    }
 
     // Removes the product when "Fjern" is clicked
     if (button.classList.contains("remove-btn")) {

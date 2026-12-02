@@ -505,6 +505,12 @@ select:focus {
     color: var(--color-error);
 }
 
+.cart-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+}
+
 /* Tablet and desktop */
 /* The rules only apply when the screen is at least 768px wide*/
 @media (min-width: 768px) {
