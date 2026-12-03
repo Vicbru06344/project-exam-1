@@ -511,6 +511,76 @@ select:focus {
     gap: var(--space-sm);
 }
 
+.checkout {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.checkout-layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    margin-top: var(--space-md);
+}
+
+/* Small boxes in a row */
+.payment {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    border: none;
+
+}
+
+.payment legend {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h3);
+    margin-bottom: var(--space-xs);
+}
+
+.payment label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.payment input {
+    accent-color: var(--color-primary);
+}
+
+.order-summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.order-summary h2 {
+    font-size: var(--font-size-h3);
+}
+
+/* Text on the left, price on the right */
+.order-summary p {
+    display: flex;
+    justify-content: space-between;
+}
+
+.order-total {
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+    font-weight: 500;
+}
+
+.order-summary .btn {
+    width: 100%;
+}
+
 /* Tablet and desktop */
 /* The rules only apply when the screen is at least 768px wide*/
 @media (min-width: 768px) {
@@ -553,6 +623,13 @@ select:focus {
 
     .product-info {
         margin-top: 0;
+    }
+
+    /* Checkout, form on the left, "Din ordre" on the right */
+    .checkout-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
     }
 }
 

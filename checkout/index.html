@@ -8,6 +8,7 @@
     <meta name="description" content="Fyll inn leveringsadresse, velg betalingsmåte og fullfør kjøpet hos Nordform.">
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/main.js" defer></script>
+    <script src="../js/checkout.js" defer></script>
 </head>
 
 <body>
@@ -22,8 +23,68 @@
         </nav>
     </header>
     <main>
-        <section>
+        <section class="checkout">
             <h1>Kasse</h1>
+            <form id="checkout-form" class="checkout-layout" novalidate>
+                <div class="checkout-fields">
+                    <div class="form-group">
+                        <label for="name">Navn</label>
+                        <input type="text" id="name" aria-describedby="name-help">
+                        <p class="help-text" id="name-help">Fornavn og etternavn.</p>
+                        <p class="error-text" id="name-error"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-post</label>
+                        <input type="email" id="email" aria-describedby="email-help">
+                        <p class="help-text" id="email-help">Vi sender ordrebekreftelse hit.</p>
+                        <p class="error-text" id="email-error"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Telefon</label>
+                        <input type="tel" id="phone" aria-describedby="phone-help">
+                        <p class="help-text" id="phone-help">8 siffer.</p>
+                        <p class="error-text" id="phone-error"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Adresse</label>
+                        <input type="text" id="address" aria-describedby="address-help">
+                        <p class="help-text" id="address-help">Gatenavn og husnummer.</p>
+                        <p class="error-text" id="address-error"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="zip">Postnummer</label>
+                        <input type="text" id="zip" inputmode="numeric" aria-describedby="zip-help">
+                        <p class="help-text" id="zip-help">4 siffer.</p>
+                        <p class="error-text" id="zip-error"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">Poststed</label>
+                        <input type="text" id="city" aria-describedby="city-help">
+                        <p class="help-text" id="city-help">Byen eller stedet du bor.</p>
+                        <p class="error-text" id="city-error"></p>
+                    </div>
+
+                    <fieldset class="payment">
+                        <legend>Betalingsmåte</legend>
+                        <label><input type="radio" name="payment" value="kort" checked> Kort</label>
+                        <label><input type="radio" name="payment" value="vipps"> Vipps</label>
+                        <label><input type="radio" name="payment" value="faktura"> Faktura</label>
+                    </fieldset>
+                </div>
+
+                <aside class="order-summary">
+                    <h2>Din ordre</h2>
+                    <p>Delsum <span id="subtotal"></span></p>
+                    <p>Frakt <span>Gratis</span></p>
+                    <p class="order-total">Totalt <span id="total"></span></p>
+                    <button type="submit" class="btn">Fullfør kjøp</button>
+                    <p class="error-text" id="form-message" aria-live="polite"></p>
+                </aside>
+            </form>
         </section>
     </main>
     <footer>
