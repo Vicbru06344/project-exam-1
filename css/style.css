@@ -637,6 +637,7 @@ select:focus {
     .carousel-text,
     .carousel img {
         flex: 1;
+        min-width: 0;
     }
 
     /* to place the picture on the left and the text on the right */
