@@ -60,3 +60,8 @@
 ## 02.12.2026
 - Claude provided and explained templates that I could use to make the buttons do what I wanted.
 - Used Claude to explain why I could not see my page the way I left it, Google Chrome and Safari showed different pages. I wrote all the code myself.
+## 03.12.2026
+- Used Claude to get templates for the checkout form that I filled in myself, so it would fit my Figma design. 
+- Claude explained the new HTML code to me (fieldset, legend, aside).
+- Used Claude to point out typing errors I could not find.
+- Claude explained validation with regex (8 digits for phone, 4 for zip code). I wrote all the code myself and checked that my comments matched the code.
