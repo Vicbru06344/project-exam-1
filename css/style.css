@@ -592,6 +592,14 @@ select:focus {
     text-align: center;
 }
 
+/* Message when not logged in */
+.login-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
 /* Tablet and desktop */
 /* The rules only apply when the screen is at least 768px wide*/
 @media (min-width: 768px) {

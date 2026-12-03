@@ -16,18 +16,18 @@ document.querySelector("#total").textContent = `${total.toFixed(2)} kr`;
 form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const name = 
-    document.querySelector("#name") .value.trim();
+    const name =
+        document.querySelector("#name").value.trim();
     const email =
-    document.querySelector("#email") .value.trim();
-    const phone = 
-    document.querySelector("#phone") .value.trim();
-    const address = 
-    document.querySelector("#address") .value.trim();
+        document.querySelector("#email").value.trim();
+    const phone =
+        document.querySelector("#phone").value.trim();
+    const address =
+        document.querySelector("#address").value.trim();
     const zip =
-    document.querySelector("#zip") .value.trim();
+        document.querySelector("#zip").value.trim();
     const city =
-    document.querySelector("#city") .value.trim();
+        document.querySelector("#city").value.trim();
 
     // Clears old error messages
     for (const error of document.querySelectorAll(".error-text")) {
@@ -36,47 +36,56 @@ form.addEventListener("submit", (event) => {
 
     let isvalid = true;
 
-    if (name ==="") {
-        document.querySelector("#name-error") .textContent = "Skriv inn navnet ditt.";
+    if (name === "") {
+        document.querySelector("#name-error").textContent = "Skriv inn navnet ditt.";
         isvalid = false;
     }
 
     if (!email.includes("@")) {
-        document.querySelector("#email-error") .textContent = "Skriv inn en gyldig e-postadresse.";
+        document.querySelector("#email-error").textContent = "Skriv inn en gyldig e-postadresse.";
         isvalid = false;
     }
 
-// /^[0-9]{8}$/ is a regex (a pattern to check text), like in register.js. It means exactly 8 numbers.
+    // /^[0-9]{8}$/ is a regex (a pattern to check text), like in register.js. It means exactly 8 numbers.
     if (!/^[0-9]{8}$/.test(phone)) {
-        document.querySelector("#phone-error") .textContent = "Telefonnummeret må ha 8 siffer.";
+        document.querySelector("#phone-error").textContent = "Telefonnummeret må ha 8 siffer.";
         isvalid = false;
     }
 
-    if (address ==="") {
+    if (address === "") {
         document.querySelector("#address-error").textContent = "Skriv inn adressen din.";
         isvalid = false;
     }
 
-     if (!/^[0-9]{4}$/.test(zip)) {
+    if (!/^[0-9]{4}$/.test(zip)) {
         document.querySelector("#zip-error").textContent = "Postnummeret må ha 4 siffer.";
         isvalid = false;
-     }
+    }
 
-     if (city ==="")  {
+    if (city === "") {
         document.querySelector("#city-error").textContent = "Skriv inn poststed.";
         isvalid = false;
-     }
+    }
 
-     if (cart.length === 0) {
+    if (cart.length === 0) {
         formMessage.textContent = "Handlekurven er tom.";
         isvalid = false;
-     }
+    }
 
-     if (!isvalid) {
+    if (!isvalid) {
         return;
-     }
+    }
 
-     // Empties the cart and sends you to the confirmation page
-     localStorage.removeItem("cart");
-     window.location.href = "../success/index.html";
-    });
+    // Empties the cart and sends you to the confirmation page
+    localStorage.removeItem("cart");
+    window.location.href = "../success/index.html";
+});
+
+// You have to be logged in to complete a purchase
+if (!localStorage.getItem("token")) {
+    form.innerHTML = `
+    <div class="login-notice">
+        <p>Du må være logget inn for å fullføre kjøpet.</p>
+        <a href="../account/login.html" class="btn">Logg inn</a>
+        </div>`;
+}
