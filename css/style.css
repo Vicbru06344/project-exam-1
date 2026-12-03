@@ -90,6 +90,8 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
     padding: var(--space-sm) var(--space-sm);
     background-color: var(--color-white);
     border-bottom: 1px solid var(--color-border);
@@ -101,6 +103,7 @@ header>a {
     color: var(--color-primary);
     /* "none"removes the underline */
     text-decoration: none;
+    white-space: nowrap;
 }
 
 /* Terracotta dot in the logo, as a circle */
@@ -117,14 +120,17 @@ header>a {
 
 nav ul {
     display: flex;
-    gap: var(--space-md);
+    gap: var(--space-sm);
     list-style: none;
+    flex-wrap: wrap;
+
 }
 
 nav a {
     font-size: var(--font-size-small);
     color: var(--color-text);
     text-decoration: none;
+    white-space: nowrap;
 }
 
 nav a:hover {
@@ -485,6 +491,7 @@ select:focus {
     background-color: var(--color-white);
     font-size: var(--font-size-body);
     cursor: pointer;
+    color: var(--color-text);
 }
 
 .quantity-btn:hover {
@@ -606,6 +613,10 @@ select:focus {
 @media (min-width: 768px) {
     header {
         padding: var(--space-sm) var(--space-xl);
+    }
+
+    nav ul {
+        gap: var(--space-md);
     }
 
     main,
