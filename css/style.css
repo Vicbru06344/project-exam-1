@@ -241,7 +241,8 @@ select:focus {
     color: var(--color-success);
 }
 
-.input-error {
+/* Red border on fields with error message */
+.form-group:has(.error-text:not(:empty)) input {
     border-color: var(--color-error);
 }
 
