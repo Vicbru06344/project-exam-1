@@ -32,8 +32,9 @@ async function getProduct() {
             tagsHTML += `<span class="tag">${tag}</span>`;
         }
 
-        // Shows the cart button when the user is logged in
-        let cartButtonHTML = "";
+                // Shows the cart button when logged in, or a login message when logged out
+        let cartButtonHTML = `<p class="help-text">
+        <a href="../account/login.html">Logg inn</a> for å legge i handlekurven</p>`;
         if (localStorage.getItem("token")) {
             cartButtonHTML = `<button class="btn" id="add-to-cart">Legg i handlekurv </button>`;
         }
