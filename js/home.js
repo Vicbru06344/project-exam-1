@@ -39,7 +39,7 @@ async function getProducts() {
         <img src="${product.image.url}" alt="${product.title}"> 
         </a>
         <div class="product-card-body">
-        <h3>${product.title}</h3>
+        <h2>${product.title}</h2>
         <p class="price">${product.discountedPrice} kr</p>
         </div>
         </article>
