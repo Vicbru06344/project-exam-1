@@ -65,3 +65,7 @@
 - Claude explained the new HTML code to me (fieldset, legend, aside).
 - Used Claude to point out typing errors I could not find.
 - Claude explained validation with regex (8 digits for phone, 4 for zip code). I wrote all the code myself and checked that my comments matched the code.
+- I tested and improved the site, validated all pages (HTML and CSS) and ran Lighthouse. Used Claude to double-check some fixes.
+## 05.12.2026
+- Claude suggested what the README was missing and gave me a draft in Norwegian. I wrote the text in English myself, and Claude corrected my English.
+- Fixed the heading order (Accessibility 100) and ran the WAVE test (0 errors).
