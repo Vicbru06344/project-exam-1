@@ -69,3 +69,4 @@
 ## 05.12.2026
 - Claude suggested what the README was missing and gave me a draft in Norwegian. I wrote the text in English myself, and Claude corrected my English.
 - Fixed the heading order (Accessibility 100) and ran the WAVE test (0 errors).
+- Used Claude to translate the report from Norwegian to English.
